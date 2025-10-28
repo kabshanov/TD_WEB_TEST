@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <title>Результаты — Запрос цены</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 24px; }
+    .card { max-width: 720px; margin: 0 auto; padding: 20px; border: 1px solid #eee; border-radius: 16px; box-shadow: 0 2px 10px rgba(0,0,0,.04); }
+    h1 { font-size: 20px; margin: 0 0 16px; }
+    .stat { background:#fafafa; padding:12px; border-radius:12px; margin-bottom:16px; }
+    .files a { display:inline-block; margin-right:12px; margin-bottom:8px; text-decoration:none; padding:10px 12px; border-radius:10px; border:1px solid #ddd; }
+    .back { margin-top: 16px; display:inline-block; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Результаты</h1>
+
+    <div class="stat">
+      <div>📊 Проанализировано позиций: <strong>{{ summary.total }}</strong></div>
+      <div>📮 Нужно запросить у завода: <strong>{{ summary.need }}</strong></div>
+      <div>✅ Актуальные цены (с учётом {{ summary.months }} мес.): <strong>{{ summary.okcnt }}</strong></div>
+      {% if summary.note %}<div style="color:#b00; margin-top:6px;">{{ summary.note }}</div>{% endif %}
+    </div>
+
+    <div class="files">
+      {% if files.doc_plain_url %}
+        <a href="{{ files.doc_plain_url }}" download>📄 Скачать «Запрос Цены».docx</a>
+      {% endif %}
+      {% if files.doc_plus_url %}
+        <a href="{{ files.doc_plus_url }}" download>📄 Скачать «Запрос Цены + письма».docx</a>
+      {% endif %}
+      {% if files.xlsx_url %}
+        <a href="{{ files.xlsx_url }}" download>📊 Скачать «Анализ цен».xlsx</a>
+      {% endif %}
+    </div>
+
+    <a class="back" href="{% url 'kp_web:request_price' %}">⟵ Новый расчёт</a>
+  </div>
+</body>
+</html>
